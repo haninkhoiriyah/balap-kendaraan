@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Balap Kendaraan - Belajar Bahasa Arab</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#FFF7ED;text-align:center;padding:15px}
+h1{color:#9A3412;font-size:26px;margin:10px 0 5px}
+p{color:#444}
+#pilih{margin:15px 0}
+.kendaraan{font-size:45px;padding:10px 15px;margin:5px;border:3px solid #ddd;border-radius:15px;cursor:pointer;background:white}
+.kendaraan.pilih{border-color:#EA580C;background:#FFEDD5}
+#track{position:relative;height:110px;background:#E5E7EB;border-radius:15px;margin:20px auto;max-width:600px;overflow:hidden;border:3px dashed #9CA3AF}
+#garis{position:absolute;right:10px;top:0;bottom:0;width:4px;background:#DC2626}
+#mobil{position:absolute;left:5px;top:20px;font-size:55px;transition:left 0.5s}
+#soalBox{background:white;max-width:600px;margin:0 auto;padding:20px;border-radius:15px;box-shadow:0 4px 10px rgba(0,0,0,.1)}
+#soal{font-size:28px;font-weight:bold;color:#1E3A8A;margin:15px 0}
+.btn{display:block;width:100%;padding:12px;margin:8px 0;font-size:18px;border-radius:10px;border:2px solid #E5E7EB;background:#F9FAFB;cursor:pointer}
+.btn:hover{background:#FFEDD5}
+#skor{font-weight:bold;margin-top:10px}
+#hasil{font-size:22px;font-weight:bold;color:#15803D;margin-top:15px}
+#mulai{padding:12px 25px;font-size:18px;background:#EA580C;color:white;border:none;border-radius:10px;cursor:pointer}
+</style>
+</head>
+<body>
+<h1>🏁 BALAP KENDARAAN 🏁</h1>
+<p>Belajar Bahasa Arab - Kendaraan - Untuk Anak SD</p>
+<p><b>Pilih kendaraanmu:</b></p>
+<div id="pilih">
+<button class="kendaraan pilih" onclick="pilihKendaraan(this,'🚗')">🚗</button>
+<button class="kendaraan" onclick="pilihKendaraan(this,'🚕')">🚕</button>
+<button class="kendaraan" onclick="pilihKendaraan(this,'🚌')">🚌</button>
+<button class="kendaraan" onclick="pilihKendaraan(this,'🚚')">🚚</button>
+</div>
+
+<div id="track"><div id="garis"></div><div id="mobil">🚗</div></div>
+<div id="skor">Skor: 0 | Soal ke-1 dari 10</div>
+
+<div id="soalBox">
+<div id="soal">Klik MULAI untuk main!</div>
+<div id="pilihan"></div>
+<button id="mulai" onclick="mulaiGame()">MULAI BALAPAN</button>
+<div id="hasil"></div>
+</div>
+
+<script>
+let kendaraan='🚗';
+let soalList=[
+{q:"سَيَّارَةٌ",a:"Mobil",p:["Mobil","Sepeda","Pesawat"]},
+{q:"دَرَّاجَةٌ",a:"Sepeda",p:["Sepeda","Kereta Api","Kapal"]},
+{q:"طَائِرَةٌ",a:"Pesawat",p:["Mobil","Pesawat","Bus"]},
+{q:"قِطَارٌ",a:"Kereta Api",p:["Kereta Api","Sepeda Motor","Mobil"]},
+{q:"سَفِيْنَةٌ",a:"Kapal",p:["Kapal","Bus","Sepeda"]},
+{q:"حَافِلَةٌ",a:"Bus",p:["Bus","Mobil","Pesawat"]},
+{q:"دَرَّاجَةٌ نَارِيَّةٌ",a:"Sepeda Motor",p:["Sepeda Motor","Kereta Api","Kapal"]},
+{q:"شَاحِنَةٌ",a:"Truk",p:["Truk","Bus","Sepeda"]},
+{q:"سَيَّارَةُ إِسْعَافٍ",a:"Mobil Ambulans",p:["Mobil Ambulans","Mobil Pemadam","Mobil Polisi"]},
+{q:"سَيَّارَةُ الشُّرْطَةِ",a:"Mobil Polisi",p:["Mobil Polisi","Mobil Ambulans","Truk"]},
+];
+let idx=0,skor=0,pos=5;
+function pilihKendaraan(el,emoji){kendaraan=emoji;document.getElementById('mobil').textContent=emoji;document.querySelectorAll('.kendaraan').forEach(b=>b.classList.remove('pilih'));el.classList.add('pilih');}
+function mulaiGame(){idx=0;skor=0;pos=5;document.getElementById('mobil').style.left='5px';document.getElementById('hasil').textContent='';document.getElementById('mulai').style.display='none';tampilSoal();}
+function tampilSoal(){
+if(idx>=soalList.length){document.getElementById('soal').textContent='FINISH! 🏁';document.getElementById('pilihan').innerHTML='';document.getElementById('hasil').textContent='Hebat! Skor akhir kamu: '+skor+' dari 10. Kamu sudah sampai garis finish!';document.getElementById('mulai').style.display='inline-block';document.getElementById('mulai').textContent='MAIN LAGI';return;}
+let s=soalList[idx];
+document.getElementById('soal').textContent='Apa arti '+s.q+' ?';
+document.getElementById('skor').textContent='Skor: '+skor+' | Soal ke-'+(idx+1)+' dari 10';
+let acak=[...s.p].sort(()=>Math.random()-0.5);
+document.getElementById('pilihan').innerHTML=acak.map(p=>`<button class="btn" onclick="jawab('${p}')">${p}</button>`).join('');
+}
+function jawab(jawaban){
+let s=soalList[idx];
+if(jawaban===s.a){skor++;pos+=9;document.getElementById('mobil').style.left=pos+'%';document.getElementById('hasil').textContent='Benar! ✅ Kendaraanmu maju!';}
+else{document.getElementById('hasil').textContent='Belum tepat. Jawabannya: '+s.a;}
+idx++;setTimeout(()=>{document.getElementById('hasil').textContent='';tampilSoal();},1000);
+}
+</script>
+</body>
+</html>
